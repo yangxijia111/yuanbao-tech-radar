@@ -1,9 +1,8 @@
-# 证据页、报告与文章属于文档产物，不计入代码语言统计
-evidence/*.html linguist-documentation
-evidence/*.json linguist-documentation
-reports/*.md linguist-documentation
-articles/*.html linguist-documentation
+# 仓库内所有 HTML 都是脚本生成的报告/预览，不计入代码语言统计
+*.html linguist-documentation
+*.json linguist-documentation
 articles/*.md linguist-documentation
+reports/*.md linguist-documentation
 articles/images/* linguist-documentation
 
 # 源码统一识别为 Python
