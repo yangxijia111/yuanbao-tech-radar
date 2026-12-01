@@ -12,6 +12,24 @@
 
 本项目是「元宝搜索开发者征文大赛」参赛作品。所有指标均来自对腾讯云元宝搜索 `SearchPro` 接口的真实调用；`evidence/` 保留原始响应，可逐条复算。配套征文：[《给毕设做一台技术雷达：8 路检索、10 组参数实测与一次噪声过滤复盘》](https://blog.csdn.net/2501_91391585/article/details/170859367)。
 
+### 在线演示
+
+| 入口 | 地址 |
+|---|---|
+| **演示视频（28.6 秒）** | <https://live.csdn.net/v/555801> |
+| **在线体验**（含三份运行证据） | <https://yuanbao-tech-radar-demo.app.workbuddy.host/?sharecode=ZSI3DO5OR7> |
+| **实战文章** | <https://blog.csdn.net/2501_91391585/article/details/170859367> |
+
+> 在线体验链接必须带上 `?sharecode=ZSI3DO5OR7`，否则子页面会拒绝访问。
+
+| 首次真实调用 | 10 组参数 A/B |
+|---|---|
+| ![首次真实调用](articles/images/01-first-call.png) | ![10 组参数 A/B](articles/images/04-ab.png) |
+
+| 带来源与日期的简报 | 噪声过滤前后对照 |
+|---|---|
+| ![资料简报](articles/images/03-brief.png) | ![噪声过滤对照](articles/images/05-filter.png) |
+
 ### 功能
 
 - **零依赖客户端**：仅用 Python 标准库调用 `SearchPro`，支持服务 API KEY（`Bearer`）与腾讯云标准签名（手写 TC3-HMAC-SHA256）两种鉴权方式。
@@ -41,6 +59,16 @@
 - 一把服务 API KEY，或（可选）SecretId / SecretKey
 - 可选：活动期内凭渠道邀请码在[活动专区](https://console.cloud.tencent.com/wsapi/activity)核销免费额度；非必需，不影响代码运行
 - **仅出图脚本** `src/make_figures.py` 额外需要 `pip install pillow markdown` 与本机 Chrome
+
+### 三种体验路径
+
+| 路径 | 前置条件 | 接口调用 | 能验证什么 |
+|---|---|---|---|
+| A. 只看结果 | 无 | 0 | 直接打开 `evidence/*.html` 与 `reports/*.md`，查看仓库内留存的真实运行记录（**预生成数据，不是你自己跑的**） |
+| B. 零成本验证 | Python 3.9+ | 0 | `--self-test` 验证解析与签名逻辑；`--dry-run` 核对 18 次调用计划；`run_phase2.py` 验证缓存后处理 |
+| C. 完整复现 | 上述 + 实名腾讯云账号、开通元宝搜索、API KEY | **20 次**（免费额度内为 0 元） | 真实搜索链路端到端：首次调用、8 路检索、10 组 A/B |
+
+> 注意：路径 B 的三条命令**不发起任何网络请求**，只能证明代码逻辑正确，不能证明搜索服务本身可用。要验证真实调用必须走路径 C。
 
 ### 安装与配置
 
@@ -147,6 +175,24 @@ A practical Yuanbao Search pipeline that turns "looking things up" for a Unity /
 
 This repository is a submission for the **Yuanbao Search Developer Writing Contest**. Every metric comes from real calls to the Tencent Cloud `SearchPro` API; raw responses are kept in `evidence/` so each number can be recomputed. Companion article (Chinese): [Building a tech radar for my graduation project](https://blog.csdn.net/2501_91391585/article/details/170859367).
 
+### Demo
+
+| Entry | Link |
+|---|---|
+| **Demo video (28.6 s)** | <https://live.csdn.net/v/555801> |
+| **Live walkthrough** (with three evidence pages) | <https://yuanbao-tech-radar-demo.app.workbuddy.host/?sharecode=ZSI3DO5OR7> |
+| **Full write-up (Chinese)** | <https://blog.csdn.net/2501_91391585/article/details/170859367> |
+
+> The live link requires the `?sharecode=ZSI3DO5OR7` suffix; sub-pages are signed.
+
+| First real call | Ten parameter A/B groups |
+|---|---|
+| ![First call](articles/images/01-first-call.png) | ![A/B groups](articles/images/04-ab.png) |
+
+| Brief with sources and dates | Noise-filter comparison |
+|---|---|
+| ![Brief](articles/images/03-brief.png) | ![Noise filter](articles/images/05-filter.png) |
+
 ### Features
 
 - **Zero-dependency client**: Python standard library only. Supports service API KEY (`Bearer`) and Tencent Cloud standard signing (hand-written TC3-HMAC-SHA256).
@@ -176,6 +222,16 @@ Full HTML evidence pages: [Phase 0](evidence/phase0_report.html) · [Phase 1](ev
 - A service API KEY, or optionally SecretId / SecretKey
 - Optional: an activity invitation code redeemed at the [activity page](https://console.cloud.tencent.com/wsapi/activity) for free quota; not required to run the code
 - **Figure script only** `src/make_figures.py` additionally needs `pip install pillow markdown` and a local Chrome installation
+
+### Three ways to try it
+
+| Path | Prerequisites | API calls | What it proves |
+|---|---|---|---|
+| A. Read results only | none | 0 | Open `evidence/*.html` and `reports/*.md` — real records shipped with the repo (**pre-generated, not your own run**) |
+| B. Zero-cost validation | Python 3.9+ | 0 | `--self-test` checks parsing and signing; `--dry-run` prints the 18-call plan; `run_phase2.py` checks cached post-processing |
+| C. Full reproduction | above + verified Tencent Cloud account, Yuanbao Search enabled, API key | **20** (free within quota) | The real search path end to end: first call, 8 queries, 10 A/B groups |
+
+> Path B issues **no network requests at all** — it proves the code logic, not that the search service works. Use path C for that.
 
 ### Installation and configuration
 
